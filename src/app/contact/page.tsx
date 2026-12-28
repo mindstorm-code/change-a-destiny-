@@ -4,7 +4,7 @@ import { ContactForm } from "@/components/ContactForm";
 
 export const metadata: Metadata = {
   title: "Contact Us | The Path: Transformative Living",
-  description: "Get in touch with The Path about the book, the Founding Cohort, or Change A Destiny.",
+  description: "Get in touch with The Path about the book, the course, or Change A Destiny.",
 };
 
 export default function ContactPage() {
@@ -13,7 +13,7 @@ export default function ContactPage() {
       <Kicker>Get in touch</Kicker>
       <h1 className="font-display text-3xl uppercase text-cream sm:text-4xl">Contact Us</h1>
       <p className="mt-4 max-w-xl text-base leading-relaxed text-muted">
-        Questions about the book, the Founding Cohort, or Change A Destiny&rsquo;s work in
+        Questions about the book, the course, or Change A Destiny&rsquo;s work in
         the field? Send a message and we&rsquo;ll get back to you.
       </p>
 

@@ -1,66 +1,155 @@
 @import "tailwindcss";
 
+/*
+ * Colours come from the book cover: the navy title, the sky, the moss band at
+ * the foot, and the clay of the trail.
+ *
+ * The older token names (ink, dusk, cream, gold...) are kept because the
+ * contact, text-update, terms and privacy pages use them. Their wording is
+ * filed with the carriers, so those pages are restyled here and not edited.
+ * On this light theme "ink" is the page surface and "cream" is the main text.
+ */
 :root {
-  --background: #0d1120;
-  --foreground: #f3ecdd;
+  --paper: #f8faf6;
+  --navy: #12304f;
+  --sky: #d9e9f5;
+  --moss: #46601c;
+  --moss-deep: #2c3b16;
+  --leaf: #c6da8d;
+  --clay: #a65f35;
 
-  --ink: #0d1120;
-  --dusk: #131a30;
-  --dusk-soft: #1a2340;
-  --hairline: rgba(163, 186, 122, 0.16);
-  --cream: #f3ecdd;
-  --parchment: #e7dcbe;
-  --muted: #a6adc6;
-
-  /* Moss/olive green — the real book cover's primary accent (matches its
-     "FAITH", "PURPOSE" callout-word color) */
-  --gold: #8a9a5b;
-  --gold-bright: #b4c37e;
-  --ember: #b8542f;
-  --ember-bright: #dd6f42;
-  --dawn: #e8a86b;
-  /* Deep navy blue — the cover's title-wordmark color, used as the
-     secondary accent */
-  --royal: #2f4a7a;
-  --royal-bright: #5b7fc4;
-
-  --font-sans: var(--font-inter);
-  --font-display: var(--font-oswald);
+  --ink: #ffffff;
+  --dusk: #edf2e8;
+  --dusk-soft: #e1e9d9;
+  --hairline: #cfd8cd;
+  --cream: #12304f;
+  --muted: #34475a;
+  --gold: #46601c;
+  --gold-bright: #374d15;
+  --ember-bright: #a02f14;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-paper: var(--paper);
+  --color-navy: var(--navy);
+  --color-sky: var(--sky);
+  --color-moss: var(--moss);
+  --color-moss-deep: var(--moss-deep);
+  --color-leaf: var(--leaf);
+  --color-clay: var(--clay);
   --color-ink: var(--ink);
   --color-dusk: var(--dusk);
   --color-dusk-soft: var(--dusk-soft);
   --color-hairline: var(--hairline);
   --color-cream: var(--cream);
-  --color-parchment: var(--parchment);
   --color-muted: var(--muted);
   --color-gold: var(--gold);
   --color-gold-bright: var(--gold-bright);
-  --color-ember: var(--ember);
   --color-ember-bright: var(--ember-bright);
-  --color-dawn: var(--dawn);
-  --color-royal: var(--royal);
-  --color-royal-bright: var(--royal-bright);
-  --font-sans: var(--font-inter);
-  --font-display: var(--font-oswald);
+  --font-sans: var(--font-barlow);
+  --font-display: var(--font-barlow-condensed);
 }
 
-* {
-  border-color: var(--hairline);
+@layer base {
+  * {
+    border-color: var(--hairline);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--navy);
+    font-family: var(--font-barlow), Arial, sans-serif;
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
 }
 
-html {
-  scroll-behavior: smooth;
+.font-display {
+  font-family: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+/* One focus ring everywhere, including fields that switch their outline off. */
+:is(a, button, input, textarea, summary):focus-visible {
+  outline: 3px solid var(--clay) !important;
+  outline-offset: 3px;
+}
+.on-dark :is(a, button, input):focus-visible {
+  outline-color: var(--leaf) !important;
+}
+
+/* Fields need an edge people can see. */
+input:not([type="checkbox"]),
+textarea {
+  border-color: #6d7d8c !important;
+  font-size: 1rem !important;
+}
+input[type="checkbox"] {
+  height: 1.5rem !important;
+  width: 1.5rem !important;
+}
+input::placeholder,
+textarea::placeholder {
+  color: #566879 !important;
+  opacity: 1;
+}
+
+::selection {
+  background: var(--leaf);
+  color: var(--navy);
+}
+
+.btn {
+  display: inline-flex;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.375rem;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  transition: background-color 150ms, color 150ms;
+}
+.btn-main {
+  background: var(--moss);
+  color: #fff;
+}
+.btn-main:hover {
+  background: var(--moss-deep);
+}
+.btn-line {
+  border: 2px solid var(--navy);
+  color: var(--navy);
+}
+.btn-line:hover {
+  background: var(--navy);
+  color: #fff;
+}
+.btn-light {
+  background: #fff;
+  color: var(--navy);
+}
+.btn-light:hover {
+  background: var(--leaf);
+}
+
+.link {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -73,125 +162,36 @@ body {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
   }
 }
 
-.font-display {
-  font-family: var(--font-display), "Arial Narrow", sans-serif;
-  letter-spacing: 0.005em;
-}
-
-.text-balance {
-  text-wrap: balance;
-}
-
-::selection {
-  background: var(--gold);
-  color: var(--ink);
-}
-
-/* Fine film-grain, applied on a ::before so it never blocks pointer events */
-.bg-grain {
+/* The six parts sit along the trail from the book cover. */
+.trail li {
   position: relative;
+  padding: 0 0 2rem 4rem;
 }
-.bg-grain::before {
+.trail li:last-child {
+  padding-bottom: 0;
+}
+.trail li:not(:last-child)::before {
   content: "";
   position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.045;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  left: 1.25rem;
+  top: 0.5rem;
+  bottom: -0.5rem;
+  border-left: 0.25rem dashed var(--clay);
 }
-
-/* Ornamental section divider — a thin gold hairline with a rotated diamond,
-   evokes an illuminated manuscript mark without being literal/kitsch. */
-.ornament {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.85rem;
-}
-.ornament::before,
-.ornament::after {
-  content: "";
-  height: 1px;
-  width: 44px;
-  background: linear-gradient(90deg, transparent, var(--gold) 50%, transparent);
-  opacity: 0.6;
-}
-.ornament-mark {
-  width: 6px;
-  height: 6px;
-  transform: rotate(45deg);
-  background: var(--gold);
-  opacity: 0.85;
-}
-
-/* Editorial pull-quote */
-.pull-quote {
-  position: relative;
-  font-family: var(--font-display), "Arial Narrow", sans-serif;
-  line-height: 1.25;
-}
-.pull-quote::before {
-  content: "\201C";
+.trail-mark {
   position: absolute;
-  left: -0.05em;
-  top: -0.3em;
-  font-size: 2.6em;
-  color: var(--gold);
-  opacity: 0.35;
-  font-style: normal;
-}
-
-.glow-gold {
-  background: radial-gradient(circle, rgba(205, 163, 85, 0.28), transparent 70%);
-}
-.glow-royal {
-  background: radial-gradient(circle, rgba(63, 82, 158, 0.32), transparent 70%);
-}
-.glow-ember {
-  background: radial-gradient(circle, rgba(184, 84, 47, 0.28), transparent 70%);
-}
-
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-.animate-fade-up {
-  animation: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-fade-up {
-    animation: none;
-  }
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes popIn {
-  from {
-    opacity: 0;
-    transform: scale(0.96) translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
+  left: 0;
+  top: -0.15rem;
+  display: grid;
+  height: 2.75rem;
+  width: 2.75rem;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--clay);
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 700;
 }

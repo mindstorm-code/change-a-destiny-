@@ -1,109 +1,72 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Menu, X } from "lucide-react";
 
-const ANCHORS = [
-  { href: "/#book", label: "The Book" },
-  { href: "/#cohort", label: "The Course" },
-  { href: "/#mission", label: "The Mission" },
+const LINKS = [
+  { href: "/#book", label: "The book" },
+  { href: "/course", label: "The course" },
+  { href: "/#faithcations", label: "Faithcations" },
+  { href: "/#more", label: "Water and store" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export function NavBar() {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const pathname = usePathname();
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   return (
-    <header
-      className={`sticky top-0 z-50 transition-colors duration-300 ${
-        scrolled ? "bg-ink/90 backdrop-blur-md" : "bg-transparent"
-      }`}
-    >
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
-        <Link href="/" className="flex items-baseline gap-2" onClick={() => setOpen(false)}>
-          <span className="font-display text-xl uppercase tracking-wide text-cream">The Path</span>
+    <header className="sticky top-0 z-50 border-b border-hairline bg-paper">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-2.5 sm:px-8">
+        <Link
+          href="/"
+          onClick={() => setOpen(false)}
+          className="flex min-h-11 items-center whitespace-nowrap font-display text-3xl font-bold uppercase leading-none"
+        >
+          The Path
         </Link>
 
-        <nav className="hidden items-center gap-9 md:flex">
-          {ANCHORS.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              className="text-sm text-muted transition-colors hover:text-cream"
-            >
+        <nav aria-label="Main" className="hidden items-center gap-7 whitespace-nowrap lg:flex">
+          {LINKS.map((l) => (
+            <Link key={l.href} href={l.href} className="flex min-h-11 items-center underline-offset-4 hover:underline">
               {l.label}
             </Link>
           ))}
-          {pathname !== "/course" && (
-            <Link
-              href="/course"
-              className="text-sm text-muted transition-colors hover:text-cream"
-            >
-              Curriculum
-            </Link>
-          )}
-          {pathname !== "/contact" && (
-            <Link
-              href="/contact"
-              className="text-sm text-muted transition-colors hover:text-cream"
-            >
-              Contact
-            </Link>
-          )}
-          <Link
-            href="/#cohort"
-            className="rounded-full border border-gold/40 px-5 py-2 text-sm font-medium text-gold-bright transition-colors hover:bg-gold hover:text-ink"
-          >
-            Reserve a seat
-          </Link>
         </nav>
 
-        <button
-          className="text-cream md:hidden"
-          onClick={() => setOpen((v) => !v)}
-          aria-label="Toggle menu"
-          aria-expanded={open}
-        >
-          {open ? <X size={22} /> : <Menu size={22} />}
-        </button>
+        <div className="flex items-center gap-1">
+          <Link
+            href="/#guide"
+            onClick={() => setOpen(false)}
+            className="btn btn-main whitespace-nowrap !min-h-11 !px-4 !py-2"
+          >
+            Free guide
+          </Link>
+          <button
+            type="button"
+            className="-mr-2 flex h-11 w-11 items-center justify-center lg:hidden"
+            onClick={() => setOpen((v) => !v)}
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="phone-menu"
+          >
+            {open ? <X size={26} aria-hidden /> : <Menu size={26} aria-hidden />}
+          </button>
+        </div>
       </div>
 
       {open && (
-        <nav className="flex flex-col gap-1 bg-ink px-6 pb-5 md:hidden">
-          {ANCHORS.map((l) => (
+        <nav id="phone-menu" aria-label="Main" className="border-t border-hairline px-5 pb-3 lg:hidden">
+          {LINKS.map((l) => (
             <Link
               key={l.href}
               href={l.href}
               onClick={() => setOpen(false)}
-              className="rounded-lg px-2 py-3 text-sm text-muted hover:bg-dusk-soft hover:text-cream"
+              className="flex min-h-13 items-center border-b border-hairline text-xl last:border-0"
             >
               {l.label}
             </Link>
           ))}
-          <Link
-            href="/course"
-            onClick={() => setOpen(false)}
-            className="rounded-lg px-2 py-3 text-sm text-muted hover:bg-dusk-soft hover:text-cream"
-          >
-            Curriculum
-          </Link>
-          <Link
-            href="/contact"
-            onClick={() => setOpen(false)}
-            className="rounded-lg px-2 py-3 text-sm text-muted hover:bg-dusk-soft hover:text-cream"
-          >
-            Contact
-          </Link>
         </nav>
       )}
     </header>

@@ -11,48 +11,59 @@ export default function PrivacyPolicyPage() {
     <main className="mx-auto max-w-3xl px-6 py-20 sm:py-28">
       <Kicker>Legal</Kicker>
       <h1 className="font-display text-3xl uppercase text-cream sm:text-4xl">Privacy Policy</h1>
-      <p className="mt-2 text-sm text-muted">Last updated: September 2026</p>
+      <p className="mt-2 text-sm text-muted">Last updated: December 2026</p>
 
       <div className="mt-10 space-y-8 text-sm leading-relaxed text-muted sm:text-base">
         <section>
           <h2 className="font-display text-lg uppercase tracking-wide text-cream">
             Who we are
           </h2>
-          <p className="mt-3">
-            This policy covers changeadestiny.org and related services operated by
-            Change A Destiny Inc., a 501(c)(3) nonprofit organization (EIN
-            35-2380335), including the Path Assessment, the Founding Cohort
-            course, and our email and SMS communications.
-          </p>
+          <p className="mt-3">This policy covers path.changeadestiny.org, which is run by Change A Destiny Inc., a 501(c)(3) nonprofit organization (EIN 35-2380335). It covers the free guide, the book pages, The Path Course, the contact form, and our email and text messages.</p>
+          <p className="mt-3">&ldquo;We&rdquo; and &ldquo;us&rdquo; below mean Change A Destiny.</p>
         </section>
 
         <section>
           <h2 className="font-display text-lg uppercase tracking-wide text-cream">
-            Information we collect
+            What we collect
           </h2>
-          <p className="mt-3">We collect information you give us directly, including:</p>
-          <ul className="mt-3 list-disc space-y-2 pl-5">
-            <li>Your name, email address, and (if provided) phone number</li>
-            <li>Your answers to the Path Assessment</li>
-            <li>Purchase and giving history for the book, course, or Change A Destiny</li>
-            <li>
-              Engagement data such as whether you opened an email, clicked a
-              link, or replied to a text message
-            </li>
-          </ul>
+          <p className="mt-3"><strong className="text-cream">When you ask for the free guide or save a course seat:</strong> your email address, and your yes to being emailed.</p>
+          <p className="mt-3"><strong className="text-cream">When you use the contact form:</strong> your name, email address and message, and your phone number if you give one.</p>
+          <p className="mt-3"><strong className="text-cream">When you sign up for text messages:</strong> your mobile number, your yes to being texted, and your name if you give one.</p>
+          <p className="mt-3"><strong className="text-cream">With each email or text signup</strong> we also keep a record that you agreed: the date and time, the site you were on, which wording you saw, your internet (IP) address and your browser type.</p>
+          <p className="mt-3"><strong className="text-cream">After you sign up,</strong> we may record whether an email was opened, a link was clicked, or a text was answered.</p>
+          <p className="mt-3"><strong className="text-cream">What stays with you:</strong> your answers to the Path Assessment and anything you type into the exercises on this site stay in your browser. They aren&rsquo;t sent to us or saved.</p>
+        </section>
+
+        <section>
+          <h2 className="font-display text-lg uppercase tracking-wide text-cream">
+            How we count visits
+          </h2>
+          <p className="mt-3">We count visits so we know which pages help people. For each page or button we record the time, the kind of device (phone, tablet or computer), the website that sent you here, and any campaign label in the link.</p>
+          <p className="mt-3">We don&rsquo;t use advertising trackers, and we don&rsquo;t set cookies to follow you. Your IP address and browser type are turned into a scrambled code that changes every day. The count keeps that code and doesn&rsquo;t keep the address.</p>
+          <p className="mt-3">If your browser sends a Do Not Track or Global Privacy Control signal, your visit isn&rsquo;t counted.</p>
         </section>
 
         <section>
           <h2 className="font-display text-lg uppercase tracking-wide text-cream">
             How we use it
           </h2>
-          <p className="mt-3">We use your information only to:</p>
+          <p className="mt-3">We use your information to:</p>
           <ul className="mt-3 list-disc space-y-2 pl-5">
-            <li>Deliver the content, assessment results, or purchases you requested</li>
-            <li>Send you updates about the Founding Cohort, the book, or Change A Destiny&rsquo;s mission — by email or, only if you separately opt in, by text</li>
-            <li>Respond to your questions and provide support</li>
-            <li>Maintain accurate records for our own nonprofit compliance and giving history</li>
+            <li>Give you the guide, the course seat or the answer you asked for</li>
+            <li>Email you updates about the book, the course, Faithcations and Change A Destiny&rsquo;s work, if you ticked the box</li>
+            <li>Text you, only if you signed up for texts separately</li>
+            <li>Prove that you agreed to be contacted</li>
+            <li>Keep the records a nonprofit has to keep</li>
           </ul>
+        </section>
+
+        <section>
+          <h2 className="font-display text-lg uppercase tracking-wide text-cream">
+            Where it is kept
+          </h2>
+          <p className="mt-3">Email and text signups are stored in VOS, the online customer system we use to keep our contact list. Visit counts are stored there too.</p>
+          <p className="mt-3">Contact form messages are sent by email to Judah Becker&rsquo;s inbox at Change A Destiny.</p>
+          <p className="mt-3">We keep your information until you ask us to delete it.</p>
         </section>
 
         <section>
@@ -66,6 +77,14 @@ export default function PrivacyPolicyPage() {
             to our SMS list after you explicitly opt in — never automatically
             from an email or purchase.
           </p>
+        </section>
+
+        <section>
+          <h2 className="font-display text-lg uppercase tracking-wide text-cream">
+            Emails, and how to stop them
+          </h2>
+          <p className="mt-3">Emails come from Change A Destiny. Every update email has an unsubscribe link. Use it and the updates stop. We may still email you about something you bought or asked us for.</p>
+          <p className="mt-3">You can also write to <a href="mailto:judah@changeadestiny.org" className="text-gold-bright underline">judah@changeadestiny.org</a> and ask us to take you off the list.</p>
         </section>
 
         <section>
@@ -84,6 +103,22 @@ export default function PrivacyPolicyPage() {
             </a>{" "}
             for full program details.
           </p>
+        </section>
+
+        <section>
+          <h2 className="font-display text-lg uppercase tracking-wide text-cream">
+            See, correct or delete your information
+          </h2>
+          <p className="mt-3">Write to <a href="mailto:judah@changeadestiny.org" className="text-gold-bright underline">judah@changeadestiny.org</a> and ask to see, correct or delete what we hold about you. We&rsquo;ll answer as soon as we can.</p>
+          <p className="mt-3">If you unsubscribe or ask to be deleted, we keep enough to make sure we don&rsquo;t contact you again.</p>
+        </section>
+
+        <section>
+          <h2 className="font-display text-lg uppercase tracking-wide text-cream">
+            Payments
+          </h2>
+          <p className="mt-3">This site doesn&rsquo;t take payments today, and saving a course seat doesn&rsquo;t ask for a card. The book is sold by Amazon, under Amazon&rsquo;s own privacy policy.</p>
+          <p className="mt-3">Before course payments open, this page will name the company that handles them.</p>
         </section>
 
         <section>

@@ -1,26 +1,25 @@
 import type { Metadata } from "next";
-import { Inter, Oswald } from "next/font/google";
+import { Barlow, Barlow_Condensed } from "next/font/google";
 import "./globals.css";
 import { NavBar } from "@/components/NavBar";
 import { Footer } from "@/components/Footer";
-import { LeadCapturePopup } from "@/components/LeadCapturePopup";
 
-const inter = Inter({
-  variable: "--font-inter",
+const barlow = Barlow({
+  variable: "--font-barlow",
   subsets: ["latin"],
+  weight: ["400", "600"],
 });
 
-// Bold condensed display face — matches the real book cover's rugged,
-// heavy-weight wordmark far better than an elegant literary serif does.
-const oswald = Oswald({
-  variable: "--font-oswald",
+// The narrow road-sign lettering on the book cover.
+const barlowCondensed = Barlow_Condensed({
+  variable: "--font-barlow-condensed",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["600", "700"],
 });
 
 const title = "The Path: Transformative Living | Judah Becker";
 const description =
-  "A framework where clinical counseling and Hebrew-rooted faith meet — the book, the Founding Cohort course, and the mission it points toward.";
+  "Start with a free guide to power, passion and purpose from Judah Becker. Then the book, the course, Faithcations and starting a ministry.";
 
 /**
  * Absolute base the relative `images` below are resolved against.
@@ -73,12 +72,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${inter.variable} ${oswald.variable} antialiased`}>
+    <html lang="en" className={`${barlow.variable} ${barlowCondensed.variable}`}>
+      <body className="antialiased">
         <NavBar />
         {children}
         <Footer />
-        <LeadCapturePopup />
       </body>
     </html>
   );
