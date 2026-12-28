@@ -11,6 +11,8 @@ import { isLiveSite } from "@/lib/site";
 export type Step =
   | "home"
   | "course"
+  | "faithcations"
+  | "ministry"
   | "book-click"
   | "step-one-done"
   | "quiz-start"
@@ -21,6 +23,9 @@ export type Step =
   | "faithcation-click"
   | "water-click"
   | "art-click";
+
+/** Pages people can arrive on. Only these keep the visitor's source. */
+const PAGES: Step[] = ["home", "course", "faithcations", "ministry"];
 
 const COLLECT_URL = "https://cad.vosapp.dev/api/analytics/collect";
 const PAGE_BASE = "https://path.changeadestiny.org/f/the-path/";
@@ -37,7 +42,7 @@ export function track(step: Step): void {
   const url = new URL(step, PAGE_BASE);
   let ref = INTERNAL_REF;
 
-  if (step === "home" || step === "course") {
+  if (PAGES.includes(step)) {
     new URLSearchParams(window.location.search).forEach((value, key) => {
       if (key.startsWith("utm_")) url.searchParams.set(key, value);
     });

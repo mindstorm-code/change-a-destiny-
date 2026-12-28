@@ -3,6 +3,7 @@ import Link from "next/link";
 import { EmailForm } from "@/components/EmailForm";
 import { PageView } from "@/components/PageView";
 import { PathAssessment } from "@/components/PathAssessment";
+import { StepMark } from "@/components/StepMark";
 import { StepOne } from "@/components/StepOne";
 import { TrackedLink } from "@/components/TrackedLink";
 import { STORE_URL, WATER_URL } from "@/lib/links";
@@ -37,14 +38,6 @@ const QUESTIONS = [
 ];
 
 const H2 = "font-display text-4xl font-bold leading-[1.05] sm:text-5xl";
-
-function Step({ n }: { n: number }) {
-  return (
-    <p className="mb-4 inline-block rounded-full bg-clay px-4 py-1 font-display text-xl font-semibold leading-snug text-white">
-      Step {n}
-    </p>
-  );
-}
 
 export default function HomePage() {
   return (
@@ -133,13 +126,16 @@ export default function HomePage() {
               <span aria-hidden className="trail-mark font-display">3</span>
               <h3 className="font-display text-2xl font-semibold leading-tight">The course or a Faithcation</h3>
               <p>Learn it with a group, or live it on a trip.</p>
-              <a href="#next" className="link inline-flex min-h-11 items-center">Compare the two</a>
+              <div className="flex flex-wrap gap-x-6">
+                <Link href="/course" className="link inline-flex min-h-11 items-center">See the course</Link>
+                <Link href="/faithcations" className="link inline-flex min-h-11 items-center">See Faithcations</Link>
+              </div>
             </li>
             <li>
               <span aria-hidden className="trail-mark font-display">4</span>
               <h3 className="font-display text-2xl font-semibold leading-tight">Your own ministry</h3>
               <p>Lead other people down the same path.</p>
-              <a href="#ministry" className="link inline-flex min-h-11 items-center">Start a ministry</a>
+              <Link href="/ministry" className="link inline-flex min-h-11 items-center">How to start a ministry</Link>
             </li>
           </ol>
         </div>
@@ -172,7 +168,7 @@ export default function HomePage() {
             className="w-1/2 max-w-[21rem] shadow-[0_14px_30px_rgba(18,48,79,0.3)] md:w-full"
           />
           <div>
-            <Step n={2} />
+            <StepMark n={2} />
             <h2 className={H2}>Read the book in one evening.</h2>
             <p className="mt-5 max-w-lg">
               It&rsquo;s 77 pages, about two hours of reading. You learn how to map your
@@ -213,7 +209,7 @@ export default function HomePage() {
 
       <section id="next" className="bg-sky">
         <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
-          <Step n={3} />
+          <StepMark n={3} />
           <h2 className={H2}>Go deeper at home, or go and serve.</h2>
           <div className="mt-10 grid gap-12 md:grid-cols-2 md:gap-0">
             <div id="cohort" className="border-t-4 border-navy pt-6 md:pr-12">
@@ -236,13 +232,9 @@ export default function HomePage() {
                 ministers, and serve beside them.
               </p>
               <p className="mt-3">Trips go to Mexico, India, Thailand and Cambodia.</p>
-              <TrackedLink
-                href={`${MAIN_SITE}/faithcations`}
-                step="faithcation-click"
-                className="btn btn-main mt-6"
-              >
-                Plan a Faithcation
-              </TrackedLink>
+              <Link href="/faithcations" className="btn btn-main mt-6">
+                See Faithcations
+              </Link>
             </div>
           </div>
         </div>
@@ -264,7 +256,7 @@ export default function HomePage() {
             </figcaption>
           </figure>
           <div>
-            <Step n={4} />
+            <StepMark n={4} />
             <h2 className={H2}>Start a ministry of your own.</h2>
             <p className="mt-5">
               Judah founded Change A Destiny, a nonprofit that works alongside local ministers in
@@ -272,8 +264,8 @@ export default function HomePage() {
               a conversation.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <Link href="/contact" className="btn btn-light">
-                Write to Judah
+              <Link href="/ministry" className="btn btn-light">
+                How to start a ministry
               </Link>
               <a href={MAIN_SITE} className="link inline-flex min-h-11 items-center">
                 See the work
