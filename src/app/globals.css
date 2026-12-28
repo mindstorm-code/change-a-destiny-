@@ -166,14 +166,14 @@ textarea::placeholder {
 }
 
 /* The six parts sit along the trail from the book cover. */
-.trail li {
+.trail > li {
   position: relative;
   padding: 0 0 2rem 4rem;
 }
-.trail li:last-child {
+.trail > li:last-child {
   padding-bottom: 0;
 }
-.trail li:not(:last-child)::before {
+.trail > li:not(:last-child)::before {
   content: "";
   position: absolute;
   left: 1.25rem;
