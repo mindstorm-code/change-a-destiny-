@@ -1,3 +1,5 @@
+import { isLiveSite, PREVIEW_NOTICE } from "@/lib/site";
+
 /**
  * The one place this site knows how to hand a lead to MSL Checkout.
  *
@@ -20,14 +22,12 @@
  * Destiny in `organization_domains`. It is not a route in this repo, and it
  * cannot be made one.
  *
- * `NEXT_PUBLIC_MSLCHECKOUT_LEADS_URL` is set in Vercel (Production) to
- * `https://mslcheckout.vercel.app/api/leads`, which satisfies both conditions
- * today. The fallback below is the intended permanent hostname; it still has
- * no DNS record, so it is a placeholder, not a working default.
+ * `cad.vosapp.dev` satisfies both. `NEXT_PUBLIC_MSLCHECKOUT_LEADS_URL` can
+ * override it without a code change.
  */
 export const LEADS_ENDPOINT =
   process.env.NEXT_PUBLIC_MSLCHECKOUT_LEADS_URL ??
-  "https://caportal.mindstormlabs.dev/api/leads";
+  "https://cad.vosapp.dev/api/leads";
 
 /**
  * Where a visitor opts in to SMS — now a page on this site.
@@ -61,7 +61,7 @@ export const SMS_OPTIN_URL = "/sms";
  */
 export const SMS_OPTIN_ENDPOINT =
   process.env.NEXT_PUBLIC_MSLCHECKOUT_SMS_OPTIN_URL ??
-  "https://mslcheckout.vercel.app/api/sms-optin";
+  "https://cad.vosapp.dev/api/sms-optin";
 
 export type SmsOptInSubmission = {
   readonly phone: string;
@@ -73,6 +73,7 @@ export type SmsOptInSubmission = {
 };
 
 export async function submitSmsOptIn(optIn: SmsOptInSubmission): Promise<LeadResult> {
+  if (!isLiveSite()) return { ok: false, preview: true, error: PREVIEW_NOTICE };
   try {
     const res = await fetch(SMS_OPTIN_ENDPOINT, {
       method: "POST",
@@ -104,9 +105,12 @@ export type LeadSubmission = {
   readonly campaign?: string;
 };
 
-export type LeadResult = { ok: true } | { ok: false; error: string };
+export type LeadResult =
+  | { ok: true }
+  | { ok: false; error: string; /** Set when the site is not live. */ preview?: true };
 
 export async function submitLead(lead: LeadSubmission): Promise<LeadResult> {
+  if (!isLiveSite()) return { ok: false, preview: true, error: PREVIEW_NOTICE };
   try {
     const res = await fetch(LEADS_ENDPOINT, {
       method: "POST",

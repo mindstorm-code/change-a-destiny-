@@ -1,3 +1,5 @@
+import { isLiveSite, PREVIEW_NOTICE } from "@/lib/site";
+
 /**
  * Client-side helper for the Contact page's message form.
  *
@@ -28,6 +30,7 @@ export type ContactResult = { ok: true } | { ok: false; error: string };
 export async function submitContactMessage(
   submission: ContactSubmission
 ): Promise<ContactResult> {
+  if (!isLiveSite()) return { ok: false, error: PREVIEW_NOTICE };
   try {
     const res = await fetch("/api/contact", {
       method: "POST",

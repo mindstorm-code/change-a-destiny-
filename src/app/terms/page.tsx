@@ -14,21 +14,15 @@ export default function TermsPage() {
       <h1 className="font-display text-3xl uppercase text-cream sm:text-4xl">
         Terms and Conditions
       </h1>
-      <p className="mt-2 text-sm text-muted">Last updated: September 2026</p>
+      <p className="mt-2 text-sm text-muted">Last updated: December 2026</p>
 
       <div className="mt-10 space-y-8 text-sm leading-relaxed text-muted sm:text-base">
         <section>
           <h2 className="font-display text-lg uppercase tracking-wide text-cream">
             General
           </h2>
-          <p className="mt-3">
-            These terms govern your use of changeadestiny.org and related
-            services operated by Change A Destiny Inc., a 501(c)(3) nonprofit
-            organization (EIN 35-2380335), including the Path Assessment, the
-            book, the Founding Cohort course, and our email/SMS
-            communications. By using this site or opting in to our
-            communications, you agree to these terms.
-          </p>
+          <p className="mt-3">These terms cover your use of path.changeadestiny.org, run by Change A Destiny Inc., a 501(c)(3) nonprofit organization (EIN 35-2380335). They cover the free guide, the Path Assessment, the book, The Path Course, and our email and text messages.</p>
+          <p className="mt-3">By using this site or signing up for our messages, you agree to these terms.</p>
         </section>
 
         <section>
@@ -41,6 +35,39 @@ export default function TermsPage() {
             our forms. By using this website, you represent and warrant
             that you meet these eligibility requirements.
           </p>
+        </section>
+
+        <section>
+          <h2 className="font-display text-lg uppercase tracking-wide text-cream">
+            This is not therapy
+          </h2>
+          <p className="mt-3">The guide, the exercises, the Path Assessment, the book and the course are faith teaching and practice. They aren&rsquo;t therapy, counseling, medical care or a diagnosis, and using them doesn&rsquo;t make you a client or patient of Judah Becker or Change A Destiny.</p>
+          <p className="mt-3">Judah Becker is a licensed therapist, but he isn&rsquo;t acting as your therapist on this site or in the course. We don&rsquo;t promise any particular result.</p>
+          <p className="mt-3">If you are in danger or thinking about harming yourself, call your local emergency number now. In the United States you can call or text 988.</p>
+        </section>
+
+        <section>
+          <h2 className="font-display text-lg uppercase tracking-wide text-cream">
+            The free guide
+          </h2>
+          <p className="mt-3">The guide is free. You may print it and share it for personal, family or small group use. Please don&rsquo;t sell it, change it or publish it as your own.</p>
+        </section>
+
+        <section>
+          <h2 className="font-display text-lg uppercase tracking-wide text-cream">
+            The book and the course
+          </h2>
+          <p className="mt-3"><strong className="text-cream">The book.</strong> The Path: Transformative Living is sold by Amazon. Amazon&rsquo;s terms cover payment, delivery and returns.</p>
+          <p className="mt-3"><strong className="text-cream">The course.</strong> Saving a seat is free and isn&rsquo;t a purchase. When the start date is set, we&rsquo;ll email you the options and prices, and you decide then. The prices shown on this site can change before that.</p>
+          <p className="mt-3"><strong className="text-cream">Refunds and changes.</strong> This site doesn&rsquo;t take course payments today. Before you&rsquo;re asked to pay, we&rsquo;ll show you the terms for refunds, cancelling, and what happens if we cancel or move the course.</p>
+        </section>
+
+        <section>
+          <h2 className="font-display text-lg uppercase tracking-wide text-cream">
+            Faithcations, art, music and water filters
+          </h2>
+          <p className="mt-3">These are arranged or sold away from this site. You can&rsquo;t book a trip on this site. Ask for the trip&rsquo;s written terms on cost, cancellation, travel documents and safety before you pay.</p>
+          <p className="mt-3">Orders for art, music and water filters follow the terms shown where you buy them.</p>
         </section>
 
         <section>
@@ -82,19 +109,6 @@ export default function TermsPage() {
           </p>
           <p className="mt-3">
             Carriers are not liable for delayed or undelivered messages.
-          </p>
-        </section>
-
-        <section>
-          <h2 className="font-display text-lg uppercase tracking-wide text-cream">
-            Purchases
-          </h2>
-          <p className="mt-3">
-            The book (&ldquo;The Path: Transformative Living&rdquo;) and the
-            Founding Cohort course are sold as described on the site at time
-            of purchase. Founding Cohort seats are limited to a real,
-            currently-available count — we do not use manufactured urgency or
-            fake countdowns.
           </p>
         </section>
 

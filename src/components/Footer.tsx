@@ -1,49 +1,59 @@
 import Link from "next/link";
 import { SMS_OPTIN_URL } from "@/lib/leads";
+import { STORE_URL, WATER_URL } from "@/lib/links";
+
+const LINKS = [
+  { href: "/#guide", label: "The free guide" },
+  { href: "/#book", label: "The book" },
+  { href: "/course", label: "The course" },
+  { href: "/#faithcations", label: "Faithcations" },
+  { href: WATER_URL, label: "Water mission" },
+  { href: STORE_URL, label: "Store" },
+  { href: "/contact", label: "Contact" },
+  { href: SMS_OPTIN_URL, label: "Email and text updates" },
+  { href: "/privacy-policy", label: "Privacy Policy" },
+  { href: "/terms", label: "Terms and Conditions" },
+];
 
 export function Footer() {
   return (
-    <footer className="border-t border-hairline bg-ink">
-      <div className="mx-auto max-w-6xl px-6 py-12 text-sm text-muted">
-        <div className="flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
-          <div className="max-w-sm">
-            <p className="font-display text-lg uppercase tracking-wide text-cream">The Path</p>
-            <p className="mt-2 text-xs leading-relaxed text-muted">
-              Judah Becker &mdash; Messianic minister, licensed counseling therapist, and
-              founder of Change A Destiny.
+    <footer className="on-dark bg-moss-deep text-white">
+      <div className="mx-auto max-w-6xl px-5 pt-12 sm:px-8">
+        <div className="flex flex-col gap-5 border-b border-white/30 pb-10 md:flex-row md:items-center md:justify-between">
+          <div>
+            <h2 className="font-display text-3xl font-bold leading-tight">Get updates by email or text</h2>
+            <p className="mt-1">
+              Choose email, texts or both. Each has its own box, and you can stop either one any
+              time.
             </p>
           </div>
-          <nav className="flex flex-wrap gap-x-6 gap-y-2 text-xs">
-            <Link href="/#book" className="hover:text-cream">The Book</Link>
-            <Link href="/#cohort" className="hover:text-cream">The Course</Link>
-            <Link href="/#mission" className="hover:text-cream">The Mission</Link>
-            <Link href="/course" className="hover:text-cream">Curriculum</Link>
-            <a
-              href="https://changeadestiny.org"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-cream"
-            >
-              changeadestiny.org ↗
-            </a>
-          </nav>
+          <Link href={SMS_OPTIN_URL} className="btn btn-light shrink-0">
+            Sign up for updates
+          </Link>
         </div>
-        <nav className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-xs text-muted/70">
-          <Link href="/contact" className="hover:text-cream">Contact</Link>
-          <Link href="/privacy-policy" className="hover:text-cream">Privacy Policy</Link>
-          <Link href="/terms" className="hover:text-cream">Terms and Conditions</Link>
-          <a
-            href={SMS_OPTIN_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-cream"
-          >
-            Text updates &#8599;
-          </a>
+      </div>
+      <div className="mx-auto grid max-w-6xl gap-8 px-5 py-12 sm:px-8 md:grid-cols-[1fr_1.4fr]">
+        <div>
+          <p className="font-display text-3xl font-bold uppercase leading-none">The Path</p>
+          <p className="mt-3 max-w-xs">
+            By Judah Becker, founder of{" "}
+            <a href="https://changeadestiny.org" className="underline underline-offset-4">
+              Change A Destiny
+            </a>
+            .
+          </p>
+        </div>
+        <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 sm:grid-cols-3">
+          {LINKS.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              {...(l.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}
+              className="flex min-h-11 items-center underline-offset-4 hover:underline">
+              {l.label}
+            </Link>
+          ))}
         </nav>
-        <p className="mt-6 text-xs text-muted/60">
-          Figures on this page are planning estimates for launch purposes, not guarantees.
-        </p>
       </div>
     </footer>
   );

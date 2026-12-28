@@ -1,310 +1,341 @@
 import Image from "next/image";
-import { BookOpen, Check } from "lucide-react";
-import { Kicker, Ornament, PullQuote, SectionHeading, Stat } from "@/components/ui";
+import Link from "next/link";
+import { EmailForm } from "@/components/EmailForm";
+import { PageView } from "@/components/PageView";
 import { PathAssessment } from "@/components/PathAssessment";
-import { ReserveSeatForm } from "@/components/ReserveSeatForm";
-import { CinematicHero } from "@/components/hero/CinematicHero";
+import { StepOne } from "@/components/StepOne";
+import { TrackedLink } from "@/components/TrackedLink";
+import { STORE_URL, WATER_URL } from "@/lib/links";
+import { BOOK_URL } from "@/components/ui";
 
-const TIERS = [
-  {
-    name: "Self-Study",
-    price: "$497",
-    tagline: "The full framework, on your own schedule.",
-    features: ["All 6 video modules, lifetime access", "Companion workbook", "Private course community"],
-  },
-  {
-    name: "Founding Cohort",
-    price: "$997",
-    core: true,
-    tagline: "Live weekly calls with Judah. Where the real change happens.",
-    features: ["Everything in Self-Study", "6 live weekly group calls", "Small accountability groups (4–6 people)"],
-  },
-  {
-    name: "Mentorship",
-    price: "$1,497",
-    tagline: "Direct, individual pastoral care.",
-    features: ["Everything in Founding Cohort", "3 private 1:1 sessions with Judah", "Priority Change A Destiny partner invite"],
-  },
+const MAIN_SITE = "https://changeadestiny.org";
+
+const ART = [
+  { file: "art-psalm-23", alt: "Painting, Psalm 23: a green oak on a hillside of yellow wildflowers.", w: 796, h: 637 },
+  { file: "art-refresh-me", alt: "Painting, Refresh Me: a waterfall dropping into a mossy stream.", w: 796, h: 637 },
+  { file: "art-the-big-one", alt: "Painting, The Big One: a huge blue wave about to break.", w: 796, h: 598 },
+  { file: "art-troubadours-dream", alt: "Cover of the CD Troubadour’s Dream: a painted stream through fields.", w: 800, h: 800 },
 ];
 
-const FAQ = [
+const QUESTIONS = [
   {
     q: "Is this therapy?",
-    a: "No. Judah is a licensed counseling therapist, and that clinical training shapes the framework — but the course is spiritual formation and education, not a substitute for individual therapy or crisis care.",
+    a: "No. Judah is a licensed therapist, but the guide, the book and the course are faith teaching and practice. They don’t replace seeing a therapist of your own. If you’re in crisis in the US, call or text 988 now.",
   },
   {
-    q: "What if I've never heard of Yeshua or the biblical feasts?",
-    a: "The course starts there deliberately. No prior background in Hebrew roots or Messianic theology is assumed — Module 1 builds the foundation from the ground up.",
+    q: "What if I’ve never heard of Yeshua or the biblical feasts?",
+    a: "Yeshua is the Hebrew name of Jesus. You don’t need any background for the guide. Part one of the course explains the feasts from the beginning.",
   },
   {
-    q: "Why is the cohort limited?",
-    a: "The live calls are genuinely small-group — that's the point. Seats are capped to what Judah can personally show up for, not an artificial scarcity tactic.",
+    q: "When does the course start?",
+    a: "The date is set once the first group fills. It’s capped at 40 people so the live calls stay small enough to talk.",
   },
   {
-    q: "How does this connect to Change A Destiny?",
-    a: "It doesn't have to. The course stands on its own. But Module 6 introduces the Victorious Villages model for anyone who wants their own restoration to turn outward.",
+    q: "When is the next Faithcation?",
+    a: "No dates are posted right now. The Faithcations page has the number to call or text.",
   },
 ];
+
+const H2 = "font-display text-4xl font-bold leading-[1.05] sm:text-5xl";
+
+function Step({ n }: { n: number }) {
+  return (
+    <p className="mb-4 inline-block rounded-full bg-clay px-4 py-1 font-display text-xl font-semibold leading-snug text-white">
+      Step {n}
+    </p>
+  );
+}
 
 export default function HomePage() {
   return (
     <main>
-      <CinematicHero />
+      <PageView page="home" />
 
-      {/* BELIEF / AUTHORITY */}
-      <section className="bg-grain relative border-b border-hairline">
-        <div className="glow-royal pointer-events-none absolute -top-32 left-1/2 h-96 w-[640px] -translate-x-1/2 blur-3xl" />
-        <div className="relative mx-auto grid max-w-6xl gap-14 px-6 py-24 sm:py-28 lg:grid-cols-[1.3fr_1fr]">
+      <section id="guide" className="bg-sky">
+        <div className="mx-auto grid max-w-6xl items-center gap-x-14 gap-y-10 px-5 pb-12 pt-8 sm:px-8 md:grid-cols-[1.35fr_1fr] md:py-14">
           <div>
-            <Kicker>Before the pitch</Kicker>
-            <h1 className="font-display text-3xl leading-[1.15] text-cream text-balance sm:text-5xl">
-              If church gave you truth without tools, and therapy gave you tools
-              without truth &mdash; this is the place those two finally meet.
+            <h1 className="font-display text-[2.7rem] font-bold leading-[0.98] sm:text-6xl lg:text-[4.6rem]">
+              Write one sentence about what God made you for.
             </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted text-balance">
-              Judah Becker is a Messianic Jew, an ordained minister, and a licensed
-              counseling therapist &mdash; not a motivational speaker borrowing
-              clinical language. <em className="text-cream/90 not-italic">The Path</em>{" "}
-              is what fifty years of both practices actually looks like, distilled
-              into a book and a course.
+            <p className="mt-5 max-w-xl text-xl font-semibold leading-snug sm:text-2xl sm:leading-snug">
+              Power, Passion and Purpose is a free Christian guide. You need 15 minutes and one pen.
+            </p>
+            <p className="mt-4 max-w-xl text-lg leading-snug sm:text-xl sm:leading-snug">
+              You&rsquo;ll also name five people who helped you grow and five you can help, and pray
+              for them this week. Only have one name? Start there.
+            </p>
+            <div className="mt-7 max-w-xl">
+              <EmailForm kind="guide" />
+            </div>
+            <p className="mt-2 max-w-xl text-lg leading-snug">
+              No card needed. The guide talks about prayer and the Holy Spirit. It&rsquo;s from Judah
+              Becker, a Messianic minister and missionary for more than 50 years.
             </p>
           </div>
-          <div className="grid grid-cols-2 gap-x-6 gap-y-8 self-start sm:gap-x-10">
-            <Stat value="50 yrs" label="Combined counseling &amp; ministry practice" />
-            <Stat value="24+" label="Countries in active ministry" />
-            <Stat value="2008" label="Change A Destiny founded" />
-            <Stat value="3" label="Nations running Victorious Villages" />
+          <Image
+            src="/images/guide-example.jpg"
+            alt="A page of example answers from the free guide, including: God made me to restore what is broken, and give people hope."
+            width={935}
+            height={1210}
+            priority
+            sizes="(min-width: 768px) 380px, 60vw"
+            className="mx-auto w-3/5 max-w-[23rem] shadow-[0_18px_40px_rgba(18,48,79,0.35)] md:w-full"
+          />
+        </div>
+      </section>
+
+      <section id="judah" className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
+        <div className="grid gap-10 md:grid-cols-[1.35fr_1fr] md:gap-14">
+          <h2 className="font-display text-5xl font-bold leading-none sm:text-6xl">
+            You still believe. You&rsquo;re tired of performing.
+          </h2>
+          <div>
+            <div className="flex items-center gap-4">
+              <Image
+                src="/images/judah-becker.jpg"
+                alt="Judah Becker, wearing glasses, a suit and a striped tie"
+                width={178}
+                height={213}
+                className="h-28 w-24 rounded-md object-cover object-top"
+              />
+              <p className="font-display text-3xl font-semibold leading-none">Judah Becker</p>
+            </div>
+            <p className="mt-5">
+              Judah is a licensed therapist with a master&rsquo;s degree in counseling. He has served
+              for more than 50 years as a minister and missionary. He is Messianic, so the teaching starts
+              with Jesus in His own Hebrew setting.
+            </p>
+            <p className="mt-4">
+              The Path is how he teaches people to pray, love the people around them, and serve,
+              in steps small enough to keep.
+            </p>
           </div>
         </div>
       </section>
 
-      {/* ASSESSMENT */}
-      <section className="border-b border-hairline">
-        <div className="mx-auto max-w-3xl px-6 py-24 sm:py-28">
-          <SectionHeading
-            kicker="Start here"
-            title="Which part of the framework do you actually need first?"
-            subtitle="Three quick questions, an honest answer — not a lead-gen quiz dressed up as insight."
+      <section id="steps" className="bg-dusk">
+        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:px-8 sm:py-24 md:grid-cols-[1fr_1.35fr] md:gap-14">
+          <h2 className={H2}>The Path has four steps. Take one at a time.</h2>
+          <ol className="trail">
+            <li>
+              <span aria-hidden className="trail-mark font-display">1</span>
+              <h3 className="font-display text-2xl font-semibold leading-tight">The free guide</h3>
+              <p>Three short exercises on power, passion and purpose, then a week of prayer.</p>
+              <a href="#guide" className="link inline-flex min-h-11 items-center">Get the guide</a>
+            </li>
+            <li>
+              <span aria-hidden className="trail-mark font-display">2</span>
+              <h3 className="font-display text-2xl font-semibold leading-tight">The book</h3>
+              <p>The stories and prayers behind it, in 77 pages.</p>
+              <a href="#book" className="link inline-flex min-h-11 items-center">About the book</a>
+            </li>
+            <li>
+              <span aria-hidden className="trail-mark font-display">3</span>
+              <h3 className="font-display text-2xl font-semibold leading-tight">The course or a Faithcation</h3>
+              <p>Learn it with a group, or live it on a trip.</p>
+              <a href="#next" className="link inline-flex min-h-11 items-center">Compare the two</a>
+            </li>
+            <li>
+              <span aria-hidden className="trail-mark font-display">4</span>
+              <h3 className="font-display text-2xl font-semibold leading-tight">Your own ministry</h3>
+              <p>Lead other people down the same path.</p>
+              <a href="#ministry" className="link inline-flex min-h-11 items-center">Start a ministry</a>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="step-one" className="on-dark bg-moss-deep text-white">
+        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:px-8 sm:py-24 md:grid-cols-2 md:gap-16">
+          <div>
+            <h2 className={H2}>Try a minute of it now.</h2>
+            <p className="mt-5 max-w-md text-xl leading-snug">
+              One of the first practices is writing down the names of the people already in your
+              life. Then you do something small, on purpose, for each one.
+            </p>
+            <p className="mt-4 max-w-md text-xl leading-snug">
+              Type three names and you&rsquo;ll leave with three things to do this week.
+            </p>
+          </div>
+          <StepOne />
+        </div>
+      </section>
+
+      <section id="book" className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
+        <div className="grid gap-10 md:grid-cols-[1fr_1.6fr] md:gap-16">
+          <Image
+            src="/images/the-path-cover.jpg"
+            alt="Cover of The Path: Transformative Living. A dirt trail runs through green hills toward snowy mountains."
+            width={916}
+            height={1346}
+            sizes="(min-width: 768px) 340px, 55vw"
+            className="w-1/2 max-w-[21rem] shadow-[0_14px_30px_rgba(18,48,79,0.3)] md:w-full"
           />
-          <div className="mt-12">
+          <div>
+            <Step n={2} />
+            <h2 className={H2}>Read the book in one evening.</h2>
+            <p className="mt-5 max-w-lg">
+              It&rsquo;s 77 pages, about two hours of reading. You learn how to map your
+              relationships, pray when you have no words, read slowly, and write down what you
+              hear.
+            </p>
+            <h3 className="mt-7 font-display text-2xl font-semibold leading-tight">
+              What it teaches, before you buy
+            </h3>
+            <ul className="mt-3 max-w-lg list-disc space-y-2 pl-6">
+              <li>God still speaks, and the Holy Spirit guides people when they pray.</li>
+              <li>Loving God includes doing justice for people who are poor or exploited.</li>
+              <li>
+                Jesus still frees people from evil spirits. One chapter is a story about this, called
+                deliverance.
+              </li>
+              <li>Jesus is often called Yeshua, His Hebrew name.</li>
+            </ul>
+            <TrackedLink href={BOOK_URL} step="book-click" className="btn btn-main mt-7">
+              Get the book on Amazon
+            </TrackedLink>
+            <p className="mt-3">Under $10, Kindle or paperback.</p>
+            <p className="mt-8 max-w-lg border-t border-hairline pt-6">
+              <strong>Reading it with a group?</strong>{" "}
+              <Link href="/contact" className="link">
+                Tell Judah about it
+              </Link>
+            </p>
+          </div>
+        </div>
+        <div className="mt-16 border-t-4 border-navy pt-6">
+          <h2 className="mb-6 text-lg font-semibold">Not sure where to begin? Answer three questions.</h2>
+          <div className="max-w-3xl">
             <PathAssessment />
           </div>
         </div>
       </section>
 
-      {/* BOOK */}
-      <section id="book" className="relative scroll-mt-24 overflow-hidden border-b border-hairline bg-dusk">
-        <Image
-          src="/images/parchment.jpg"
-          alt=""
-          fill
-          sizes="100vw"
-          className="object-cover opacity-[0.06] mix-blend-overlay"
-        />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-6 py-24 sm:py-28 lg:grid-cols-[0.8fr_1.2fr]">
-          <div className="relative mx-auto w-full max-w-[280px]">
-            <div className="glow-royal pointer-events-none absolute h-72 w-72 -translate-x-6 -translate-y-6 blur-3xl" />
-            <div className="relative aspect-[2/3] w-full overflow-hidden rounded-lg shadow-2xl shadow-black/40">
-              <Image
-                src="/images/book-cover.jpg"
-                alt="The Path: Transformative Living, by Judah Becker — book cover"
-                fill
-                sizes="280px"
-                className="object-cover"
-                priority
-              />
+      <section id="next" className="bg-sky">
+        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
+          <Step n={3} />
+          <h2 className={H2}>Go deeper at home, or go and serve.</h2>
+          <div className="mt-10 grid gap-12 md:grid-cols-2 md:gap-0">
+            <div id="cohort" className="border-t-4 border-navy pt-6 md:pr-12">
+              <h3 className="font-display text-3xl font-bold leading-tight">Take the course</h3>
+              <p className="mt-3">
+                Six parts, with short videos and a worksheet for each. In the live group you also
+                meet Judah on a call every week.
+              </p>
+              <p className="mt-3">
+                Prices run from $497 to $1,497. Saving a seat costs nothing.
+              </p>
+              <Link href="/course" className="btn btn-main mt-6">
+                See the course
+              </Link>
+            </div>
+            <div id="faithcations" className="border-t-4 border-clay pt-6 md:pl-12">
+              <h3 className="font-display text-3xl font-bold leading-tight">Go on a Faithcation</h3>
+              <p className="mt-3">
+                It&rsquo;s a vacation with a purpose. You rest somewhere beautiful, meet local
+                ministers, and serve beside them.
+              </p>
+              <p className="mt-3">Trips go to Mexico, India, Thailand and Cambodia.</p>
+              <TrackedLink
+                href={`${MAIN_SITE}/faithcations`}
+                step="faithcation-click"
+                className="btn btn-main mt-6"
+              >
+                Plan a Faithcation
+              </TrackedLink>
             </div>
           </div>
+        </div>
+      </section>
 
+      <section id="ministry" className="on-dark bg-navy text-white">
+        <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-16 sm:px-8 sm:py-24 md:grid-cols-[1.35fr_1fr] md:gap-14">
+          <figure>
+            <Image
+              src="/images/india-road.jpg"
+              alt="A red dirt road bends out of sight between green trees."
+              width={760}
+              height={570}
+              sizes="(min-width: 768px) 640px, 100vw"
+              className="aspect-[4/3] w-full rounded-md object-cover"
+            />
+            <figcaption className="mt-2 text-base">
+              A road in a photo from Judah&rsquo;s September 2022 post about a trip to India.
+            </figcaption>
+          </figure>
           <div>
-            <Kicker>Step one · $9.10</Kicker>
-            <h2 className="font-display text-3xl leading-tight text-cream text-balance sm:text-4xl">
-              77 pages. Two hours. Enough to know if this framework is for you.
-            </h2>
-            <p className="mt-5 max-w-lg text-base leading-relaxed text-muted">
-              <em className="text-cream/90 not-italic">The Path: Transformative Living</em>{" "}
-              is the concentrated version &mdash; the same clinical-and-spiritual
-              framework taught in the course, written short and dense enough to
-              finish in one sitting. No obligation past the ten dollars.
+            <Step n={4} />
+            <h2 className={H2}>Start a ministry of your own.</h2>
+            <p className="mt-5">
+              Judah founded Change A Destiny, a nonprofit that works alongside local ministers in
+              India, Cambodia and Thailand. If you feel called to lead where you live, begin with
+              a conversation.
             </p>
-            <ul className="mt-6 space-y-2 text-sm text-cream/85">
-              {["Kindle & paperback", "Read in one sitting", "The same framework the course builds on"].map(
-                (f) => (
-                  <li key={f} className="flex items-center gap-2.5">
-                    <Check size={15} className="text-gold-bright" />
-                    {f}
-                  </li>
-                )
-              )}
-            </ul>
-            <a
-              href="https://www.amazon.com/dp/B0HCFBDL13"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-8 inline-flex items-center gap-2 rounded-full bg-gold px-7 py-3.5 text-sm font-medium text-ink transition-colors hover:bg-gold-bright"
-            >
-              <BookOpen size={16} /> Get the book on Amazon
-            </a>
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <Link href="/contact" className="btn btn-light">
+                Write to Judah
+              </Link>
+              <a href={MAIN_SITE} className="link inline-flex min-h-11 items-center">
+                See the work
+              </a>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* COHORT / CORE OFFER */}
-      <section id="cohort" className="scroll-mt-24 border-b border-hairline">
-        <div className="mx-auto max-w-6xl px-6 py-24 sm:py-28">
-          <SectionHeading
-            kicker="Step two · The Founding Cohort"
-            title="The Path: Transformative Living — the course"
-            subtitle="Six modules built on Purpose, The Path, and Passion. The first cohort is intentionally small — capped at 40 seats so the live calls stay real."
-          />
-
-          <div className="mx-auto mt-12 max-w-2xl">
-            <PullQuote>
-              Healing was never meant to be private. It&rsquo;s meant to change what
-              you do next.
-            </PullQuote>
+      {/* A doorway to the water mission and store. Kept short so the free guide leads. */}
+      <section id="more" className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
+        <div className="grid gap-14 md:grid-cols-[1fr_1.6fr] md:gap-16">
+          <div id="water">
+            <h2 className="font-display text-4xl font-bold leading-[1.05]">Water mission</h2>
+            <p className="mt-4">
+              Read about Change A Destiny&rsquo;s clean water projects, or get help choosing a
+              filter for your own home.
+            </p>
+            <TrackedLink href={WATER_URL} step="water-click" className="btn btn-line mt-6">
+              See the water mission
+            </TrackedLink>
           </div>
+          <div>
+            <h2 className="font-display text-4xl font-bold leading-[1.05]">The store</h2>
+            <p className="mt-4">
+              Paintings by Katie Becker, the worship CD Troubadour&rsquo;s Dream, and Judah&rsquo;s other
+              books.
+            </p>
+            <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
+              {ART.map((p) => (
+                <Image
+                  key={p.file}
+                  src={`/images/${p.file}.jpg`}
+                  alt={p.alt}
+                  width={p.w}
+                  height={p.h}
+                  sizes="(min-width: 640px) 170px, 45vw"
+                  className="aspect-square w-full object-cover"
+                />
+              ))}
+            </div>
+            <TrackedLink href={STORE_URL} step="art-click" className="btn btn-line mt-6">
+              Visit the store
+            </TrackedLink>
+          </div>
+        </div>
+      </section>
 
-          <div className="mt-16 overflow-hidden rounded-3xl border border-hairline">
-            {TIERS.map((tier, i) => (
-              <div
-                key={tier.name}
-                className={`flex flex-col gap-6 p-8 sm:flex-row sm:items-center sm:justify-between ${
-                  i > 0 ? "border-t border-hairline" : ""
-                } ${tier.core ? "bg-gold/[0.06]" : ""}`}
-              >
-                <div className="sm:w-64">
-                  {tier.core && (
-                    <p className="mb-1.5 text-xs font-semibold uppercase tracking-[0.24em] text-gold-bright">
-                      Core offer
-                    </p>
-                  )}
-                  <h3 className="font-display text-xl text-cream">{tier.name}</h3>
-                  <p className="mt-1 text-sm text-muted">{tier.tagline}</p>
-                </div>
-                <ul className="flex-1 space-y-1.5 text-sm text-cream/85">
-                  {tier.features.map((f) => (
-                    <li key={f} className="flex items-start gap-2">
-                      <Check size={14} className="mt-1 shrink-0 text-gold-bright" />
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-                <p className="font-display text-2xl text-gold-bright sm:w-32 sm:text-right">
-                  {tier.price}
-                </p>
+      <section className="bg-dusk">
+        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
+          <h2 className={H2}>Before you start</h2>
+          <dl className="mt-10 grid gap-x-14 gap-y-9 md:grid-cols-2">
+            {QUESTIONS.map((item) => (
+              <div key={item.q}>
+                <dt className="font-display text-2xl font-semibold leading-tight">{item.q}</dt>
+                <dd className="mt-2">{item.a}</dd>
               </div>
             ))}
-          </div>
-
-          <div className="mt-12 max-w-lg">
-            <p className="mb-4 text-sm text-muted">
-              Cohort dates are set once the founding group fills. Reserve a seat and
-              you&rsquo;ll get the enrollment link and start date by email &mdash; nothing
-              is charged now.
-            </p>
-            <ReserveSeatForm
-              source="cohort"
-              ctaLabel="Reserve a seat"
-              successLabel="You're on the list — enrollment details are coming to your inbox."
-            />
-          </div>
-
-          <p className="mt-10 text-sm text-muted">
-            Want the full module-by-module breakdown first?{" "}
-            <a href="/course" className="text-gold-bright underline underline-offset-4">
-              See the curriculum
-            </a>
-            .
-          </p>
-        </div>
-      </section>
-
-      {/* MISSION / PROOF */}
-      <section id="mission" className="relative scroll-mt-24 overflow-hidden border-b border-hairline bg-dusk">
-        <Image
-          src="/images/village-mission.jpg"
-          alt=""
-          fill
-          sizes="100vw"
-          className="object-cover opacity-45"
-        />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-dusk via-dusk/80 to-dusk" />
-        <div className="relative mx-auto max-w-4xl px-6 py-24 text-center sm:py-28">
-          <Ornament />
-          <p className="mt-6 text-xs font-semibold uppercase tracking-[0.32em] text-gold-bright">
-            Passion, in the field
-          </p>
-          <PullQuote>
-            A restored life turns outward. Change A Destiny exists so that turning
-            outward has somewhere real to go.
-          </PullQuote>
-          <p className="mx-auto mt-8 max-w-2xl text-base leading-relaxed text-muted">
-            Since 2008, Change A Destiny has worked alongside indigenous ministers in
-            India, Cambodia, and Thailand &mdash; building self-sustaining &ldquo;Victorious
-            Villages&rdquo; that rescue children from trafficking and poverty, then give
-            them an education, a trade, and a future that doesn&rsquo;t depend on
-            outside aid forever.
-          </p>
-          <div className="mx-auto mt-12 grid max-w-md grid-cols-3 gap-6">
-            <Stat value="India" label="" />
-            <Stat value="Cambodia" label="" />
-            <Stat value="Thailand" label="" />
-          </div>
-          <a
-            href="https://changeadestiny.org"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-12 inline-block rounded-full border border-gold/40 px-7 py-3.5 text-sm font-medium text-gold-bright transition-colors hover:bg-gold hover:text-ink"
-          >
-            Learn about Victorious Villages ↗
+          </dl>
+          <a href="#guide" className="btn btn-main mt-12">
+            Get the free guide
           </a>
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section className="border-b border-hairline">
-        <div className="mx-auto max-w-3xl px-6 py-24 sm:py-28">
-          <SectionHeading kicker="Before you go" title="A few honest questions" align="left" />
-          <div className="mt-10 divide-y divide-hairline">
-            {FAQ.map((item) => (
-              <details key={item.q} className="group py-5">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg text-cream marker:content-none">
-                  {item.q}
-                  <span className="text-muted transition-transform group-open:rotate-45">+</span>
-                </summary>
-                <p className="mt-3 text-sm leading-relaxed text-muted">{item.a}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* FINAL CTA */}
-      <section className="bg-grain relative">
-        <div className="glow-ember pointer-events-none absolute bottom-0 left-1/2 h-80 w-[520px] -translate-x-1/2 blur-3xl" />
-        <div className="relative mx-auto max-w-2xl px-6 py-24 text-center sm:py-28">
-          <h2 className="font-display text-3xl text-cream text-balance sm:text-4xl">
-            The path doesn&rsquo;t get easier by waiting.
-          </h2>
-          <p className="mt-4 text-lg leading-relaxed text-muted text-balance">
-            Start with the book if you&rsquo;re not sure yet. Reserve a cohort seat if
-            you already know.
-          </p>
-          <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <a
-              href="#cohort"
-              className="w-full rounded-full bg-gold px-7 py-3.5 text-center font-medium text-ink transition-colors hover:bg-gold-bright sm:w-auto"
-            >
-              Reserve a cohort seat
-            </a>
-            <a
-              href="#book"
-              className="w-full rounded-full border border-hairline px-7 py-3.5 text-center font-medium text-cream transition-colors hover:border-gold/40 sm:w-auto"
-            >
-              Start with the book — $9.10
-            </a>
-          </div>
         </div>
       </section>
     </main>
