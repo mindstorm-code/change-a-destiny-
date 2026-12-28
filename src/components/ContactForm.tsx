@@ -1,8 +1,8 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { Check, Loader2 } from "lucide-react";
-import { submitContactMessage } from "@/lib/contact";
+import { MESSAGE_MAX, MESSAGE_MIN, submitContactMessage } from "@/lib/contact";
 import { submitSmsOptIn } from "@/lib/leads";
 
 /**
@@ -53,6 +53,8 @@ export function ContactForm() {
   const [landed, setLanded] = useState<Landed>({ message: false, sms: false });
   const [error, setError] = useState<string | null>(null);
 
+  const messageKey = useRef<string | null>(null);
+
   const nameId = useId();
   const emailId = useId();
   const phoneId = useId();
@@ -64,6 +66,11 @@ export function ContactForm() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (status === "loading") return;
+    if (!landed.message && message.trim().length < MESSAGE_MIN) {
+      setError("Write a few words so we know how to help.");
+      setStatus("error");
+      return;
+    }
     setStatus("loading");
     setError(null);
 
@@ -80,7 +87,7 @@ export function ContactForm() {
         termsAgreed,
         smsConsent,
         company,
-      });
+      }, (messageKey.current ??= crypto.randomUUID()));
       if (res.ok) result.message = true;
       else failures.push(res.error);
     }
@@ -212,6 +219,7 @@ export function ContactForm() {
         id={messageId}
         required
         rows={5}
+        maxLength={MESSAGE_MAX}
         value={message}
         onChange={(e) => setMessage(e.target.value)}
         placeholder="How can we help?"

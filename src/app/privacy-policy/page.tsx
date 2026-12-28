@@ -62,7 +62,7 @@ export default function PrivacyPolicyPage() {
             Where it is kept
           </h2>
           <p className="mt-3">Email and text signups are stored in VOS, the online customer system we use to keep our contact list. Visit counts are stored there too.</p>
-          <p className="mt-3">Contact form messages are sent by email to Judah Becker&rsquo;s inbox at Change A Destiny.</p>
+          <p className="mt-3">Contact form messages are saved in Change A Destiny&rsquo;s contact system, and a copy is emailed to Judah Becker.</p>
           <p className="mt-3">We keep your information until you ask us to delete it.</p>
         </section>
 
