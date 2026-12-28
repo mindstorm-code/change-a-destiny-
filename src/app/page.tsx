@@ -252,16 +252,15 @@ export default function HomePage() {
         <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-16 sm:px-8 sm:py-24 md:grid-cols-[1.35fr_1fr] md:gap-14">
           <figure>
             <Image
-              src="/images/village-well.jpg"
-              alt="Visitors and local men look down into a round stone village well while one man lowers a rope."
-              width={1425}
-              height={950}
+              src="/images/village-well-rope.jpg"
+              alt="Hands lower a rope into a wide, round village well while others stand close by."
+              width={904}
+              height={508}
               sizes="(min-width: 768px) 640px, 100vw"
-              className="aspect-[3/2] w-full rounded-md object-cover"
+              className="aspect-video w-full rounded-md object-cover"
             />
             <figcaption className="mt-2 text-base">
-              Visitors and local men at a village well, November 2022. Photo by Chaithanya, from
-              Judah&rsquo;s blog.
+              Checking a village well, November 2022. Photo by Chaithanya, from Judah&rsquo;s blog.
             </figcaption>
           </figure>
           <div>
